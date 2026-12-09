@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1113">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1113'/%3E%3Cpath d='M13 47V17h9l10 14 10-14h9v30h-9V30L32 43 22 30v17z' fill='%2330c8ad'/%3E%3C/svg%3E">
+  <meta name="description" content="Mogusu Wesley — Computer and IT student, builder, and aspiring software engineer in Nairobi, Kenya.">
+  <title>Mogusu Wesley — Student E-Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1113;
+      --surface: #101a1c;
+      --card: #142023;
+      --card-hover: #19292b;
+      --border: #273a3d;
+      --text: #e4ecee;
+      --muted: #96a6aa;
+      --quiet: #64767b;
+      --mint: #30c8ad;
+      --mint-soft: #83e0ca;
+      --amber: #ef9f58;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --width: 1120px;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 75% 3%, rgb(48 200 173 / 10%), transparent 35rem),
+        radial-gradient(ellipse at 7% 45%, rgb(239 159 88 / 5%), transparent 26rem),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--mint-soft); outline-offset: 4px; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .accent { color: var(--mint-soft); }
+    .topline { height: 2px; background: linear-gradient(90deg, var(--mint), transparent 58%, var(--amber)); }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgb(37 42 56 / 78%);
+      background: rgb(11 13 18 / 86%); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px;
+      color: #fff; background: linear-gradient(145deg, var(--mint), #125e58);
+      box-shadow: 0 0 25px rgb(48 200 173 / 25%); font: 700 13px var(--mono);
+    }
+    .brand-name { font-size: 14px; }
+    .brand-name span { color: var(--muted); font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; padding: 0; margin: 0; }
+    .nav-links a { color: #b9bdca; font-size: 12px; transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-github { border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; }
+    .menu-toggle { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; width: 42px; height: 40px; cursor: pointer; }
+    .menu-icon, .menu-icon::before, .menu-icon::after { width: 17px; height: 1.5px; background: #ddd; display: block; margin: auto; position: relative; transition: .2s ease; }
+    .menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+    .menu-icon::before { top: -5px; }
+    .menu-icon::after { top: 5px; }
+
+    /* Shared section styles */
+    section { scroll-margin-top: 88px; }
+    .section { padding-block: 92px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .eyebrow { color: var(--mint-soft); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 9px 0 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.055em; line-height: 1.12; }
+    .section-intro { color: var(--muted); font-size: 13px; max-width: 480px; margin: 0; }
+    .surface { background: linear-gradient(145deg, rgb(19 23 34 / 94%), rgb(15 18 27 / 96%)); border: 1px solid var(--border); border-radius: var(--radius); }
+
+    /* Hero */
+    .hero { padding: 86px 0 92px; min-height: 600px; display: flex; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(270px, .7fr); align-items: center; gap: 58px; }
+    .badge { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgb(48 200 173 / 35%); background: rgb(48 200 173 / 9%); color: #b1f1df; padding: 8px 12px; border-radius: 999px; font: 10px var(--mono); }
+    .badge-dot { width: 6px; height: 6px; background: var(--mint); border-radius: 50%; box-shadow: 0 0 12px var(--mint); }
+    h1 { margin: 25px 0 20px; max-width: 740px; font-size: clamp(48px, 8.2vw, 88px); line-height: .99; letter-spacing: -.075em; font-weight: 750; }
+    h1 .name-accent { color: var(--mint-soft); }
+    h1 .alias { color: var(--quiet); font-weight: 500; }
+    .hero-copy { max-width: 620px; color: #aeb3c1; font-size: 15px; line-height: 1.8; }
+    .hero-copy strong { color: var(--text); font-weight: 550; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .button { min-height: 45px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; border-radius: 10px; font-size: 12px; font-weight: 650; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; border: 1px solid #52d7bd; background: linear-gradient(120deg, #30c8ad, #138a7a); box-shadow: 0 8px 30px rgb(48 200 173 / 20%); }
+    .button-primary:hover { background: linear-gradient(120deg, #69e2c9, #1ca08c); }
+    .button-secondary { border: 1px solid #353b4c; background: rgb(19 23 34 / 72%); color: #d4d6df; }
+    .button-secondary:hover { border-color: #42786f; background: #171b27; }
+    .arrow { font-size: 15px; color: #b1f1df; }
+    .profile-card { padding: 22px; position: relative; overflow: hidden; }
+    .profile-card::before { content: ""; position: absolute; width: 180px; height: 180px; right: -80px; top: -85px; border-radius: 50%; background: rgb(48 200 173 / 14%); filter: blur(3px); }
+    .profile-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--border); }
+    .profile-top span:first-child { color: var(--muted); font: 10px var(--mono); letter-spacing: .1em; }
+    .online { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 12px rgb(74 222 128 / 55%); }
+    .avatar { position: relative; display: grid; place-items: center; width: 72px; height: 72px; margin: 23px 0 17px; border: 1px solid rgb(131 224 202 / 45%); border-radius: 22px; background: linear-gradient(145deg, #183a38, #101a1c); color: #b1f1df; font: 700 23px var(--mono); }
+    .avatar::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgb(48 200 173 / 15%); border-radius: 27px; }
+    .profile-name { font-size: 19px; letter-spacing: -.04em; font-weight: 700; }
+    .profile-role { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .profile-divider { height: 1px; background: var(--border); margin: 19px 0 15px; }
+    .info-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 10px; }
+    .info-row span:first-child { color: var(--quiet); }
+    .info-row span:last-child { color: #c9cbd5; text-align: right; }
+    .info-row .mono { font-size: 9px; }
+    .hero-code { margin-top: 20px; display: flex; align-items: center; gap: 9px; color: #8790a4; font: 9px var(--mono); }
+    .hero-code i { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgb(239 159 88 / 65%); }
+
+    /* Academic profile */
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; }
+    .about-note { padding: 25px; }
+    .about-note p { margin: 0; color: #b3b8c5; font-size: 14px; line-height: 1.85; }
+    .about-note p + p { margin-top: 14px; }
+    .about-note strong { color: var(--text); font-weight: 600; }
+    .academic-card { padding: 24px; }
+    .academic-card h3 { font-size: 13px; margin: 0 0 16px; letter-spacing: -.02em; }
+    .course-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; list-style: none; margin: 0; padding: 0; }
+    .course-list li { min-height: 42px; display: flex; align-items: center; gap: 9px; border: 1px solid #282e3b; background: #10141d; border-radius: 9px; padding: 9px 10px; color: #b9bfcc; font-size: 10px; }
+    .course-list li::before { content: ""; width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: var(--mint); }
+    .academic-foot { margin-top: 17px; color: var(--quiet); font: 9px var(--mono); }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .skill-card { padding: 20px; transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+    .skill-card:hover { transform: translateY(-3px); border-color: #514170; background: linear-gradient(145deg, #181d2a, #11151f); }
+    .skill-index { color: var(--mint-soft); font: 10px var(--mono); }
+    .skill-card h3 { margin: 12px 0 15px; font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { border: 1px solid #303646; background: #0f131b; color: #adb4c3; border-radius: 6px; padding: 6px 8px; font: 9px var(--mono); }
+    .tag.hot { border-color: rgb(48 200 173 / 38%); color: #b1f1df; background: rgb(48 200 173 / 8%); }
+    .tag.red { border-color: rgb(239 159 88 / 30%); color: #f39a9a; background: rgb(239 159 88 / 6%); }
+
+    /* Projects */
+    .projects-section { background: linear-gradient(180deg, transparent, rgb(19 23 34 / 43%) 20%, rgb(19 23 34 / 43%) 82%, transparent); }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter { border: 1px solid #303646; background: #11151d; color: #aeb4c1; border-radius: 999px; padding: 8px 12px; font: 10px var(--mono); cursor: pointer; transition: .2s ease; }
+    .filter:hover { border-color: #685397; color: white; }
+    .filter[aria-pressed="true"] { border-color: var(--mint); background: rgb(48 200 173 / 13%); color: #c5f6e8; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .project-card { min-height: 235px; display: flex; flex-direction: column; padding: 21px; transition: transform .2s ease, border-color .2s ease, opacity .2s ease; }
+    .project-card:hover { transform: translateY(-3px); border-color: #514170; }
+    .project-card[hidden] { display: none; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .project-type { color: var(--mint-soft); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .project-number { color: #596174; font: 10px var(--mono); }
+    .project-card h3 { font-size: 15px; line-height: 1.35; letter-spacing: -.035em; margin: 17px 0 9px; }
+    .project-card p { color: var(--muted); font-size: 11px; line-height: 1.72; margin: 0; }
+    .project-card .tags { margin-top: auto; padding-top: 17px; }
+    .project-link-note { margin-top: 13px; color: var(--quiet); font: 9px var(--mono); }
+    .pdf-button { width: fit-content; display: inline-flex; align-items: center; gap: 9px; margin-top: 15px; padding: 9px 11px; border: 1px solid #3b4b4c; border-radius: 8px; background: #101a1c; color: #bfeee2; font-size: 10px; font-weight: 650; transition: .2s ease; }
+    .pdf-button:hover { border-color: var(--mint); background: #142522; color: #e7fff8; transform: translateY(-1px); }
+    .pdf-button span { color: var(--mint-soft); font-size: 13px; }
+    .empty-filter { display: none; grid-column: 1 / -1; color: var(--muted); text-align: center; padding: 32px; }
+
+    /* Contact and footer */
+    .contact-panel { padding: clamp(22px, 4vw, 40px); display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; position: relative; overflow: hidden; }
+    .contact-panel::after { content: ""; position: absolute; width: 230px; height: 230px; right: 14%; top: -170px; background: rgb(48 200 173 / 19%); filter: blur(60px); pointer-events: none; }
+    .contact-panel h2 { position: relative; margin-top: 7px; }
+    .contact-panel p { position: relative; max-width: 520px; color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+    .contact-actions { position: relative; display: flex; flex-wrap: wrap; gap: 9px; }
+    .contact-actions .button { min-height: 40px; font-size: 11px; }
+    .site-footer { border-top: 1px solid var(--border); margin-top: 68px; padding: 22px 0 28px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-copy { color: var(--quiet); font-size: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; color: #afb4c1; font: 10px var(--mono); }
+    .footer-links a:hover { color: var(--mint-soft); }
+    .copy-button { border: 0; padding: 0; color: #afb4c1; background: transparent; font: inherit; cursor: pointer; }
+    .copy-button:hover { color: var(--mint-soft); }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 40; opacity: 0; transform: translate(-50%, 14px); pointer-events: none; border: 1px solid #315b53; background: #111c1c; border-radius: 10px; padding: 11px 15px; color: #e5d9ff; font: 11px var(--mono); box-shadow: 0 12px 40px #0008; transition: opacity .2s ease, transform .2s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(255px, .9fr); gap: 28px; }
+      .section { padding-block: 74px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(var(--width), calc(100% - 32px)); }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 69px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 14px; border-bottom: 1px solid var(--border); background: #0d1017; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 8px; }
+      .nav-github { border: 0; padding: 12px 8px; }
+      .hero { min-height: auto; padding: 64px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 31px; }
+      .profile-card { max-width: 440px; }
+      .section-head { align-items: start; flex-direction: column; margin-bottom: 22px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 210px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 26px); }
+      .hero { padding-top: 50px; }
+      h1 { font-size: clamp(44px, 14vw, 62px); }
+      .badge { font-size: 8px; }
+      .course-list { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .filters { gap: 6px; }
+      .filter { padding: 8px 10px; font-size: 9px; }
+      .info-row { font-size: 9px; }
+      .footer-links { gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Mogusu Wesley portfolio home"><span class="brand-mark">MW</span><span class="brand-name">Mogusu<span> / portfolio</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks"><span class="menu-icon" aria-hidden="true"></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Coursework &amp; Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-github" href="https://github.com/acetech-creations" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="badge-dot" aria-hidden="true"></span>CIT-221-070/2026 <span aria-hidden="true">•</span> Faculty of Computer &amp; IT</div>
+          <h1 id="hero-title">Mogusu Wesley<br><span class="name-accent">Curious by design.</span></h1>
+          <p class="hero-copy">First-year Computer and IT student at <strong>Multimedia University of Kenya</strong>, exploring how thoughtful code can solve practical problems. My interests span <strong>Software Engineering, Desktop Automation, Web Development, and Quantitative / Algorithmic Systems.</strong></p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View Coursework &amp; Projects <span class="arrow" aria-hidden="true">↘</span></a>
+            <a class="button button-secondary" href="https://github.com/acetech-creations" target="_blank" rel="noopener noreferrer">GitHub Profile <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="profile-card surface" aria-label="Student details">
+          <div class="profile-top"><span>STUDENT PROFILE / 001</span><span class="online" title="Portfolio profile"></span></div>
+          <div class="avatar" aria-hidden="true">MW</div>
+          <div class="profile-name">Mogusu Wesley</div>
+          <div class="profile-role">Computer &amp; IT student</div>
+          <div class="profile-divider"></div>
+          <div class="info-row"><span>REGISTRATION</span><span class="mono">CIT-221-070/2026</span></div>
+          <div class="info-row"><span>PROGRAM</span><span>First-Year Undergraduate</span></div>
+          <div class="info-row"><span>FACULTY</span><span>Computer &amp; Information Technology</span></div>
+          <div class="info-row"><span>UNIVERSITY</span><span>Multimedia University of Kenya</span></div>
+          <div class="info-row"><span>LOCATION</span><span>Nairobi, Kenya</span></div>
+          <div class="hero-code"><i aria-hidden="true"></i><span>LEARNING · BUILDING · ITERATING</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head"><div><div class="eyebrow">01 / Academic profile</div><h2 id="about-title">Learning the fundamentals.<br><span class="accent">Building from there.</span></h2></div><p class="section-intro">A growing technical foundation grounded in programming, science, mathematics, and the tools used to get work done.</p></div>
+      <div class="about-grid">
+        <article class="about-note surface">
+          <p>I’m a <strong>first-year undergraduate</strong> in the Faculty of Computer and Information Technology at Multimedia University of Kenya. I’m building confidence with core programming concepts while connecting classroom learning to small, practical projects.</p>
+          <p>Alongside code, I’m developing a foundation in quantitative reasoning, computer applications, and clear technical documentation.</p>
+        </article>
+        <article class="academic-card surface">
+          <h3>Current coursework</h3>
+          <ul class="course-list">
+            <li>Structured Programming — C &amp; C++</li>
+            <li>Computer Applications — Word, Excel, Access</li>
+            <li>Mathematics for Science</li>
+            <li>Physics</li>
+            <li>Microeconomics</li>
+          </ul>
+          <div class="academic-foot">FOUNDATIONS FIRST · PRACTICE EVERY DAY</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <div class="section-head"><div><div class="eyebrow">02 / Technical skills</div><h2 id="skills-title">Tools I’m learning<br><span class="accent">and putting to work.</span></h2></div><p class="section-intro">A practical mix of programming languages, development environments, and workflow tools.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card surface"><div class="skill-index">SKILLSET / 01</div><h3>Languages</h3><div class="tags"><span class="tag hot">C</span><span class="tag hot">C++</span><span class="tag">Python</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div></article>
+        <article class="skill-card surface"><div class="skill-index">SKILLSET / 02</div><h3>Tools &amp; environments</h3><div class="tags"><span class="tag">Linux · Ubuntu</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Code::Blocks</span><span class="tag">VS Code</span></div></article>
+        <article class="skill-card surface"><div class="skill-index">SKILLSET / 03</div><h3>Specialties</h3><div class="tags"><span class="tag red">Desktop automation</span><span class="tag">pyautogui</span><span class="tag">Web prototypes</span><span class="tag">Data modeling</span><span class="tag">Spreadsheet modeling</span></div></article>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">03 / Selected work</div><h2 id="projects-title">Coursework &amp; projects</h2></div><p class="section-intro">Labs, coursework, and software experiments that connect technical foundations to useful tools.</p></div>
+        <div class="filters" role="group" aria-label="Filter projects by category">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="academic" aria-pressed="false">Academic Labs</button>
+          <button class="filter" type="button" data-filter="software" aria-pressed="false">Software &amp; Web</button>
+        </div>
+        <div class="projects-grid" id="projectGrid" style="margin-top:16px">
+          <article class="project-card surface" data-category="academic">
+            <div class="project-top"><span class="project-type">Academic lab · C / C++</span><span class="project-number">01</span></div>
+            <h3>C Programming Control Structures &amp; Algorithms Suite</h3>
+            <p>Practice implementations of <code class="mono">for</code>, <code class="mono">while</code>, and <code class="mono">do-while</code> loops, factorial computation, sum and average calculators, menu-driven CLI systems, and pointer/function modules.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">C++</span><span class="tag">Algorithms</span><span class="tag">Pointers</span></div>
+            <!-- Drop c-programming-loops.pdf into docs/ to activate this assignment link. -->
+            <a class="pdf-button" href="docs/c-programming-loops.pdf" target="_blank" rel="noopener">View Assignment PDF <span aria-hidden="true">↗</span></a>
+            <!-- TODO: Paste the GitHub repository link for the C programming suite here. -->
+            <div class="project-link-note">REPOSITORY LINK · ADD YOUR LINK HERE</div>
+          </article>
+          <article class="project-card surface" data-category="software">
+            <div class="project-top"><span class="project-type">Software &amp; web · JavaScript</span><span class="project-number">02</span></div>
+            <h3>KUCCPS Weighted Cluster Point Calculator</h3>
+            <p>A responsive web-based calculator concept for working out university placement cluster points and exploring degree-program recommendations.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive UI</span></div>
+            <!-- Drop kuccps-cluster-point-calculator.pdf into docs/ to activate this assignment link. -->
+            <a class="pdf-button" href="docs/kuccps-cluster-point-calculator.pdf" target="_blank" rel="noopener">View Assignment PDF <span aria-hidden="true">↗</span></a>
+            <!-- TODO: Paste the GitHub repository or live demo link for the cluster point calculator here. -->
+            <div class="project-link-note">PROJECT LINK · ADD YOUR LINK HERE</div>
+          </article>
+          <article class="project-card surface" data-category="software">
+            <div class="project-top"><span class="project-type">Software &amp; automation · Python</span><span class="project-number">03</span></div>
+            <h3>Human-Cadence IDE Automation Bot</h3>
+            <p>A desktop-automation utility exploring realistic typing rhythms, corrections, and cursor navigation inside Code::Blocks and VS Code.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">pyautogui</span><span class="tag">Automation</span><span class="tag">IDE workflow</span></div>
+            <!-- Drop ide-automation-report.pdf into docs/ to activate this assignment link. -->
+            <a class="pdf-button" href="docs/ide-automation-report.pdf" target="_blank" rel="noopener">View Assignment PDF <span aria-hidden="true">↗</span></a>
+            <!-- TODO: Paste the GitHub repository link for the IDE automation project here. -->
+            <div class="project-link-note">REPOSITORY LINK · ADD YOUR LINK HERE</div>
+          </article>
+          <article class="project-card surface" data-category="academic">
+            <div class="project-top"><span class="project-type">Academic lab · Physics / data</span><span class="project-number">04</span></div>
+            <h3>Physics Lab &amp; Data Analysis Reports</h3>
+            <p>Measurement and dimensional-analysis documentation paired with spreadsheet practice, including an automated 25-student grading workbook.</p>
+            <div class="tags"><span class="tag">Physics</span><span class="tag">Measurement</span><span class="tag">Excel</span><span class="tag">Data analysis</span></div>
+            <!-- Drop physics-lab-report.pdf into docs/ to activate this assignment link. -->
+            <a class="pdf-button" href="docs/physics-lab-report.pdf" target="_blank" rel="noopener">View Assignment PDF <span aria-hidden="true">↗</span></a>
+            <!-- TODO: Paste a Google Drive link to your physics lab report or grading workbook here. -->
+            <div class="project-link-note">LAB REPORT LINK · ADD YOUR GOOGLE DRIVE LINK HERE</div>
+          </article>
+          <p class="empty-filter" id="emptyFilter">No projects in this category yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel surface">
+        <div><div class="eyebrow">04 / Contact &amp; verification</div><h2 id="contact-title">Let’s connect<br><span class="accent">and build something.</span></h2><p>For project conversations, coursework collaboration, or a quick hello, find me on GitHub or send an email.</p></div>
+        <div class="contact-actions"><a class="button button-primary" href="mailto:jaguarjob99@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="https://github.com/acetech-creations" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div class="footer-copy">© <span id="year">2026</span> Mogusu Wesley · Nairobi, Kenya</div>
+      <nav class="footer-links" aria-label="Contact and verification links">
+        <a href="https://github.com/acetech-creations" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:jaguarjob99@gmail.com">Email ↗</a>
+        <button class="copy-button" id="copyReg" type="button">Copy Reg No.</button>
+      </nav>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">Registration number copied.</div>
+
+  <script>
+    (() => {
+      const menuButton = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const filterButtons = [...document.querySelectorAll('.filter')];
+      const cards = [...document.querySelectorAll('.project-card')];
+      const emptyFilter = document.getElementById('emptyFilter');
+      const toast = document.getElementById('toast');
+      const registrationNumber = 'CIT-221-070/2026';
+      let toastTimer;
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'Open navigation menu');
+        });
+      });
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+          let visibleCount = 0;
+          cards.forEach(card => {
+            const show = filter === 'all' || card.dataset.category === filter;
+            card.hidden = !show;
+            if (show) visibleCount++;
+          });
+          emptyFilter.style.display = visibleCount ? 'none' : 'block';
+        });
+      });
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+      }
+
+      async function copyRegistration() {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(registrationNumber);
+          } else {
+            const helper = document.createElement('textarea');
+            helper.value = registrationNumber;
+            helper.setAttribute('readonly', '');
+            helper.style.position = 'fixed';
+            helper.style.opacity = '0';
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand('copy');
+            helper.remove();
+            if (!copied) throw new Error('Clipboard copy was unavailable');
+          }
+          showToast('Copied registration number: ' + registrationNumber);
+        } catch (error) {
+          showToast('Registration number: ' + registrationNumber);
+        }
+      }
+
+      document.getElementById('copyReg').addEventListener('click', copyRegistration);
+    })();
+  </script>
+</body>
+</html>
